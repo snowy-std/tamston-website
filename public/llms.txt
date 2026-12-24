@@ -1,0 +1,19 @@
+# Tamston
+
+> Tamston is a software house based in Pakistan. It designs, builds and runs custom software for growing companies whose operations have outgrown off-the-shelf tools. Clients own the code, cloud accounts, domains and data from the first day.
+
+Working hours: Pakistan time (UTC+5). Calls in your morning from the UK and Europe, or your evening from the US.
+Contact: hello@tamston.com
+
+## Services
+- [Custom platforms](https://tamston.com/services#platforms): internal systems for operations, CRM and back office, with roles, audit trails and migration from spreadsheets.
+- [Web apps & SaaS](https://tamston.com/services#web): multi-tenant products with accounts, subscriptions and billing.
+- [Mobile apps](https://tamston.com/services#mobile): iOS and Android from one codebase, offline-first.
+- [Automation & AI](https://tamston.com/services#ai): document and email processing, assistants grounded in company data, human approval where it counts.
+- [Integrations & APIs](https://tamston.com/services#integrations): two-way sync between payments, accounting, CRM and other tools.
+- [Data & analytics](https://tamston.com/services#data): data from every tool pulled into one database, live dashboards, scheduled reports and sales, demand and stock forecasts.
+
+## How engagements work
+- [Process](https://tamston.com/process): Discover, Design, Build, Launch, Run. Discovery is fixed-price; build work is quoted phase by phase.
+- [About](https://tamston.com/about)
+- [Start a project](https://tamston.com/contact)
