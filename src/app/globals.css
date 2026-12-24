@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-night: #07080a;
+  --color-panel: #0f1114;
+  --color-raised: #171a1f;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-fg: #eeeff1;
+  --color-dim: #8a8f98;
+  /* shadcn / Magic UI tokens, mapped to the palette */
+  --color-background: #07080a;
+  --color-foreground: #eeeff1;
+  --color-card: #0f1114;
+  --color-card-foreground: #eeeff1;
+  --color-popover: #0f1114;
+  --color-popover-foreground: #eeeff1;
+  --color-primary: #eeeff1;
+  --color-primary-foreground: #07080a;
+  --color-secondary: #171a1f;
+  --color-secondary-foreground: #eeeff1;
+  --color-muted: #171a1f;
+  --color-muted-foreground: #8a8f98;
+  --color-accent: #171a1f;
+  --color-accent-foreground: #eeeff1;
+  --color-destructive: #f0614d;
+  --color-border: rgb(255 255 255 / 0.08);
+  --color-input: rgb(255 255 255 / 0.12);
+  --color-ring: #3b5bff;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --color-signal: #3b5bff;
+  --color-signal-2: #9db0ff;
+  --color-paper: #f2f2f3;
+  --color-ink: #121316;
+  --color-ok: #3ecf8e;
+  --color-info: #6aa1ff;
+  --color-warn: #f5b44a;
+
+  --font-sans: var(--font-host);
+  --font-mono: var(--font-jb);
+
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);}
+  to {
+    transform: translateX(calc(-100% - var(--gap)));}}
+  --animate-orbit: orbit calc(var(--duration)*1s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite
+;
+  @keyframes orbit {
+  0% {
+    transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));}
+  100% {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));}}
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);}
+  to {
+    transform: translateY(calc(-100% - var(--gap)));}}}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-night font-sans text-fg;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
+  }
+  .title-xl {
+    @apply font-medium tracking-[-0.045em] text-balance;
+    font-size: clamp(3rem, 7.4vw, 7.25rem);
+    line-height: 1;
+  }
+  .title-lg {
+    @apply font-medium tracking-[-0.04em] text-balance;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1;
+  }
+  .title-md {
+    @apply font-medium tracking-[-0.03em] text-balance;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.08;
+  }
+  /* Accent phrase: same upright face, set apart by colour only */
+  .accent {
+    @apply not-italic;
+  }
+  .signal-text {
+    background: linear-gradient(100deg, var(--color-signal) 10%, var(--color-signal-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
+    margin-right: -0.08em; /* keeps the glyph overhang painted without shifting centred lines */
+  }
+  .lede {
+    @apply text-lg leading-relaxed text-pretty text-dim;
+  }
+}
