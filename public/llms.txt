@@ -13,7 +13,18 @@ Contact: hello@tamston.com
 - [Integrations & APIs](https://tamston.com/services#integrations): two-way sync between payments, accounting, CRM and other tools.
 - [Data & analytics](https://tamston.com/services#data): data from every tool pulled into one database, live dashboards, scheduled reports and sales, demand and stock forecasts.
 
+## Work
+- [Fernway](https://tamston.com/work/fernway): freight quoting and operations software, shown with a made-up company and sample data.
+- [Clinvolt](https://tamston.com/work/clinvolt): a CRM for beauty and wellness clinics, from first message to booked visit.
+- [Kestrel](https://tamston.com/work/kestrel): a field service operations demo for a made-up maintenance company.
+- [Mercury](https://tamston.com/work/mercury): a task and time tracker for an embroidery design studio, shown with demo data.
+- [Nexus CRM](https://tamston.com/work/nexus-crm): a sales CRM with rule-based lead scoring, shown with sample data.
+- [Resource Allocation](https://tamston.com/work/resource-allocation): a Tamston concept with a working planning prototype.
+
 ## How engagements work
 - [Process](https://tamston.com/process): Discover, Design, Build, Launch, Run. Discovery is fixed-price; build work is quoted phase by phase.
+- Prices: the first 30-minute call is free. Discovery from $750, and the full fee comes off the build if it starts within 60 days. Replacing one spreadsheet with a web app: from $3,500, usually 3 to 5 weeks, for one spreadsheet and one workflow. Connecting two tools: from $2,500. Reading orders from emails and PDFs: from $4,000. Operations dashboard: from $2,000.
+- [Stories](https://tamston.com/stories): client films, in their own words. None published yet.
 - [About](https://tamston.com/about)
-- [Start a project](https://tamston.com/contact)
+- [Privacy](https://tamston.com/privacy)
+- [Book a free call](https://tamston.com/contact)

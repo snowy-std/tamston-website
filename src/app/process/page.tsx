@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { Faq } from "@/components/home/Faq";
+import { Round } from "@/components/process/Round";
+import { Timeline } from "@/components/process/Timeline";
 import { Cta } from "@/components/shared/Cta";
-import { ENGAGEMENT, PROCESS } from "@/content/site";
-import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ProcessPile } from "@/components/shared/ProcessPile";
+import { Rows } from "@/components/shared/Rows";
+import { ENGAGEMENT, WHAT_IF } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/process" },
@@ -15,53 +16,31 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <>
-      <PageHeader title="How a project" accent="actually works." lede="No black box. Every stage ends with something you can hold, and you decide whether to continue." />
-      <section className="wrap pb-24 sm:pb-32" aria-label="Stages">
-        <ol>
-          {PROCESS.map((p, i) => (
-            <li key={p.title} className="grid gap-6 border-t border-line py-12 lg:grid-cols-[0.2fr_1fr_1fr] lg:gap-16">
-              <span className="font-mono text-sm text-signal-2">{i + 1}</span>
-              <div>
-                <h2 className="title-md">{p.title}</h2>
-                <p className="mt-4 max-w-md text-lg leading-relaxed text-dim">{p.body}</p>
-              </div>
-              <div>
-                <p className="text-sm text-dim">You receive</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {p.outputs.map((o) => (
-                    <li key={o} className="rounded-full px-3 py-1 text-sm ring-1 ring-line-strong">{o}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <PageHeader title="Chill." lede="We’ve got this. Five steps, one at a time, and you see everything as it happens."><Timeline /></PageHeader>
+      <ProcessPile className="wide relative pt-20 sm:pt-28" />
+      <section className="wide pt-8 sm:pt-12" aria-labelledby="round-title">
+        <h2 id="round-title" className="title max-w-[13ch]">What two weeks look like.</h2>
+        <Round />
       </section>
-      <section className="bg-paper py-24 text-ink sm:py-32" aria-labelledby="eng-title">
-        <div className="wrap">
-          <h2 id="eng-title" className="title-lg max-w-[18ch]">
-            How engagements are <span className="accent text-ink/50">structured.</span>
-          </h2>
-          <div className="mt-14 grid gap-4 lg:grid-cols-3">
-            {ENGAGEMENT.map((e) => (
-              <article key={e.title} className={cn("flex flex-col rounded-3xl p-8 sm:p-10", e.featured ? "bg-ink text-fg" : "bg-white ring-1 ring-ink/10")}>
-                <p className={cn("text-sm", e.featured ? "text-signal-2" : "text-signal")}>{e.step}</p>
-                <h3 className="mt-4 text-3xl font-medium tracking-[-0.03em]">{e.title}</h3>
-                <p className={cn("mt-4 leading-relaxed", e.featured ? "text-fg/70" : "text-ink/65")}>{e.body}</p>
-                <ul className="mt-8 space-y-3 border-t border-current/10 pt-6 text-[15px]">
-                  {e.points.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <Check className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden="true" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+      <section className="wide pt-28 sm:pt-44" aria-labelledby="eng-title">
+        <h2 id="eng-title" className="title max-w-[14ch]">Pay for one step at a time.</h2>
+        <div className="mt-12 grid gap-14 sm:mt-16 lg:grid-cols-3 lg:gap-12">
+          {ENGAGEMENT.map((e) => (
+            <article key={e.title} className="border-t-2 border-ink pt-5">
+              <p className="text-lg font-semibold tracking-[-0.02em] text-dim">{e.step}: {e.title.toLowerCase()}</p>
+              <h3 className="mt-2 text-[clamp(2.6rem,3.9vw,4.5rem)] leading-none font-bold tracking-[-0.06em]">{e.price}</h3>
+              <p className="mt-6 max-w-[38ch] text-xl leading-snug font-medium tracking-[-0.02em] text-pretty">{e.body}</p>
+              <ul className="mt-6 text-lg font-medium tracking-[-0.02em] text-ink/70">
+                {e.points.map((p) => <li key={p} className="border-t border-ink/15 py-2.5">{p}</li>)}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
-      <Faq />
+      <section className="wide py-28 sm:py-44" aria-labelledby="if-title">
+        <h2 id="if-title" className="title">But what if…</h2>
+        <Rows items={WHAT_IF} />
+      </section>
       <Cta />
     </>
   );

@@ -1,18 +1,17 @@
 import { Button } from "./Button";
 import { SITE } from "@/content/site";
 
-export function Cta({ title = "Have a system worth", accent = "building?", body = "Tell us what isn’t working. Every project starts with a fixed-price discovery that you keep, whether or not we build." }: { title?: string; accent?: string; body?: string }) {
+export function Cta({ title = "Still using that spreadsheet?", body = "Give us thirty minutes, free. Tell us what slows you down and we’ll tell you what we’d do about it." }: { title?: string; body?: string }) {
   return (
-    <section className="wrap py-24 sm:py-32" aria-labelledby="cta-title">
-      <div className="relative isolate overflow-hidden rounded-[32px] bg-panel px-6 py-20 text-center ring-1 ring-line sm:px-16 sm:py-28">
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-full bg-[radial-gradient(60%_70%_at_50%_120%,rgba(59,91,255,0.35),transparent_70%)]" />
-        <h2 id="cta-title" className="title-lg mx-auto max-w-[16ch]">
-          {title} <span className="accent signal-text">{accent}</span>
-        </h2>
-        <p className="lede mx-auto mt-6 max-w-[46ch]">{body}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href="/contact">Start a project</Button>
-          <Button href={`mailto:${SITE.email}`} variant="dark">{SITE.email}</Button>
+    <section className="wide pb-24 sm:pb-32" aria-labelledby="cta-title">
+      <div className="flex flex-col justify-between gap-16 rounded-lg bg-signal p-6 text-white sm:min-h-[520px] sm:p-10">
+        <h2 id="cta-title" className="title max-w-[14ch]">{title}</h2>
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <p className="max-w-[34ch] text-xl leading-snug font-semibold tracking-[-0.03em] sm:text-2xl">{body}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button href="/contact" className="bg-white text-ink hover:bg-white/85">Book a free call</Button>
+            <Button href={`mailto:${SITE.email}`} variant="line" className="ring-white/50">{SITE.email}</Button>
+          </div>
         </div>
       </div>
     </section>

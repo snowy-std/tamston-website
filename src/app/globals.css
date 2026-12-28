@@ -4,42 +4,41 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-night: #07080a;
-  --color-panel: #0f1114;
-  --color-raised: #171a1f;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-fg: #eeeff1;
-  --color-dim: #8a8f98;
+  --color-panel: #f7f7f4;
+  --color-raised: #f0f0ec;
+  --color-line: rgb(18 19 22 / 0.14);
+  --color-line-strong: rgb(18 19 22 / 0.25);
+  --color-fg: #121316;
+  --color-dim: #55575e;
   /* shadcn / Magic UI tokens, mapped to the palette */
-  --color-background: #07080a;
-  --color-foreground: #eeeff1;
-  --color-card: #0f1114;
-  --color-card-foreground: #eeeff1;
-  --color-popover: #0f1114;
-  --color-popover-foreground: #eeeff1;
-  --color-primary: #eeeff1;
-  --color-primary-foreground: #07080a;
-  --color-secondary: #171a1f;
-  --color-secondary-foreground: #eeeff1;
-  --color-muted: #171a1f;
-  --color-muted-foreground: #8a8f98;
-  --color-accent: #171a1f;
-  --color-accent-foreground: #eeeff1;
-  --color-destructive: #f0614d;
-  --color-border: rgb(255 255 255 / 0.08);
-  --color-input: rgb(255 255 255 / 0.12);
-  --color-ring: #3b5bff;
+  --color-background: #ffffff;
+  --color-foreground: #121316;
+  --color-card: #f7f7f4;
+  --color-card-foreground: #121316;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #121316;
+  --color-primary: #121316;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0f0ec;
+  --color-secondary-foreground: #121316;
+  --color-muted: #f0f0ec;
+  --color-muted-foreground: #55575e;
+  --color-accent: #f0f0ec;
+  --color-accent-foreground: #121316;
+  --color-destructive: #b3261e;
+  --color-border: rgb(18 19 22 / 0.14);
+  --color-input: rgb(18 19 22 / 0.2);
+  --color-ring: #2f4fe6;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 20px;
-  --color-signal: #3b5bff;
+  --color-signal: #2f4fe6;
   --color-signal-2: #9db0ff;
-  --color-paper: #f2f2f3;
+  --color-paper: #f7f7f4;
   --color-ink: #121316;
-  --color-ok: #3ecf8e;
-  --color-info: #6aa1ff;
+  --color-ok: #5fe3b3;
+  --color-info: #a9bbff;
   --color-warn: #f5b44a;
 
   --font-sans: var(--font-host);
@@ -67,17 +66,17 @@
 
 @layer base {
   html {
-    color-scheme: dark;
-    background: var(--color-night);
+    color-scheme: light;
+    background: #fff;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-night font-sans text-fg;
+    @apply bg-white font-sans text-fg;
   }
   ::selection {
     background: var(--color-signal);
-    color: var(--color-night);
+    color: #fff;
   }
   :focus-visible {
     outline: 2px solid var(--color-signal);
@@ -90,37 +89,49 @@
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
+  /* Every page: full width with a slim gutter */
+  .wide {
+    @apply mx-auto w-full max-w-[1920px] px-4 sm:px-7;
   }
-  .title-xl {
-    @apply font-medium tracking-[-0.045em] text-balance;
-    font-size: clamp(3rem, 7.4vw, 7.25rem);
-    line-height: 1;
+  .say {
+    @apply font-semibold tracking-[-0.04em] text-pretty;
+    font-size: clamp(1.6rem, 2.9vw, 3.25rem);
+    line-height: 1.14;
   }
-  .title-lg {
-    @apply font-medium tracking-[-0.04em] text-balance;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
-    line-height: 1;
+  /* Section headline */
+  .title {
+    @apply font-bold tracking-[-0.055em] text-balance;
+    font-size: clamp(2.75rem, 6vw, 6rem);
+    line-height: 0.95;
   }
-  .title-md {
-    @apply font-medium tracking-[-0.03em] text-balance;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.08;
+  /* Room for descenders (y, g, p) inside the clipped headline reveal */
+  .split-parent, .split-word-mask, .split-line-mask, .split-char-mask {
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+    /* Tight tracking pulls the last letter past its box */
+    padding-right: 0.06em;
+    margin-right: -0.06em;
   }
-  /* Accent phrase: same upright face, set apart by colour only */
-  .accent {
-    @apply not-italic;
+  /* Scroll reveals without JavaScript. Browsers without view timelines simply show the content. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: work-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      .settle {
+        animation: work-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
   }
-  .signal-text {
-    background: linear-gradient(100deg, var(--color-signal) 10%, var(--color-signal-2) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-right: 0.08em;
-    margin-right: -0.08em; /* keeps the glyph overhang painted without shifting centred lines */
-  }
-  .lede {
-    @apply text-lg leading-relaxed text-pretty text-dim;
-  }
+}
+
+@keyframes work-rise {
+  from { opacity: 0; transform: translateY(36px); }
+}
+@keyframes work-settle {
+  from { transform: scale(1.07); }
 }

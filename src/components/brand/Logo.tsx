@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /** The Tamston mark: two routed lines converging into one. */
-export function Mark({ className }: { className?: string }) {
+export function Mark({ className, plain = false }: { className?: string; plain?: boolean }) {
   return (
     <svg viewBox="6.8 22.8 106.4 80.4" className={cn("h-6 w-auto", className)} aria-hidden="true">
       <defs>
@@ -14,7 +14,7 @@ export function Mark({ className }: { className?: string }) {
       <path
         d="M10 26H39A16 16 0 0 1 55 42V100M110 26H81A16 16 0 0 0 65 42V100M20 36H39A6 6 0 0 1 45 42V90M100 36H81A6 6 0 0 0 75 42V90"
         fill="none"
-        stroke="url(#tamston-mark)"
+        stroke={plain ? "currentColor" : "url(#tamston-mark)"}
         strokeWidth="6.4"
         strokeLinecap="round"
       />
@@ -22,11 +22,11 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, plain = false }: { className?: string; plain?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Mark />
-      <span className="text-[17px] font-semibold tracking-[-0.03em] text-fg">Tamston</span>
+      <Mark plain={plain} />
+      <span className="text-[17px] font-semibold tracking-[-0.03em]">Tamston</span>
     </span>
   );
 }

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SERVICES, SITE } from "@/content/site";
+import { PageTransition } from "@/components/layout/PageTransition";
+import { NAV, SERVICES, SITE } from "@/content/site";
+import { PROJECTS } from "@/content/work";
 import "./globals.css";
 
 const sans = Host_Grotesk({ variable: "--font-host", subsets: ["latin"] });
@@ -46,14 +48,23 @@ const jsonLd = {
   ],
 };
 
-export const viewport: Viewport = { themeColor: "#07080a" };
+/** What the curtain says on the way to each page. */
+const PAGE_NAMES = Object.fromEntries([
+  ["/", "Tamston."],
+  ["/contact", "Let’s talk."],
+  ["/privacy", "Privacy."],
+  ...NAV.map((n) => [n.href, `${n.label}.`]),
+  ...PROJECTS.map((p) => [`/work/${p.slug}`, `${p.name}.`]),
+]);
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-night">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Skip to content
         </a>
         <Header />
@@ -61,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <PageTransition names={PAGE_NAMES} />
       </body>
     </html>
   );

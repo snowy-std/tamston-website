@@ -7,13 +7,13 @@ export const contentType = "image/png";
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "radial-gradient(70% 60% at 50% 110%, #2338c9 0%, #07080a 70%)", color: "#eeeff1" }}>
-        <div style={{ fontSize: 30, letterSpacing: 6, color: "#9db0ff" }}>TAMSTON</div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.02, letterSpacing: -3 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#ffffff", color: "#121316" }}>
+        <div style={{ fontSize: 36, letterSpacing: -1 }}>Tamston</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 104, lineHeight: 1.02, letterSpacing: -5 }}>
           <span>We build the road</span>
-          <span style={{ display: "flex" }}>your business&nbsp;<span style={{ color: "#4a68ff" }}>runs on.</span></span>
+          <span>your business runs on.</span>
         </div>
-        <div style={{ fontSize: 28, color: "#8a8f98" }}>Custom platforms, apps and AI automation. Owned entirely by you.</div>
+        <div style={{ fontSize: 30, color: "#55575e" }}>Custom platforms, apps and AI automation. Owned entirely by you.</div>
       </div>
     ),
     size,

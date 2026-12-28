@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type Props = { href: string; children: React.ReactNode; variant?: "light" | "dark"; className?: string };
+/** The one button shape on the site. */
+export const pill = "inline-flex h-12 items-center gap-2 rounded-full px-6 text-base font-semibold tracking-[-0.02em] transition-colors";
 
-/** shadcn button styles on a link. */
-export function Button({ href, children, variant = "light", className }: Props) {
-  const cls = cn(buttonVariants({ variant: variant === "light" ? "default" : "outline", size: "pill" }), variant === "dark" && "backdrop-blur-md", className);
+export function Button({ href, children, variant = "solid", className }: { href: string; children: React.ReactNode; variant?: "solid" | "line"; className?: string }) {
+  const cls = cn(pill, variant === "solid" ? "bg-ink text-white hover:bg-ink/80" : "ring-1 ring-current/25 hover:bg-current/5", className);
   return href.startsWith("mailto:") ? <a href={href} className={cls}>{children}</a> : <Link href={href} className={cls}>{children}</Link>;
 }
